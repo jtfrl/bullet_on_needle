@@ -147,13 +147,14 @@ where T: Num + Clone + FromPrimitive + ToPrimitive {
                     self.r#as.swap(i, best);
                     perm.swap(i,best);
                     
-                    for c in 0..i{ 
+                   // teste de melhoria de performance 
+                  /*   for c in 0..i{ 
                         let l=lower[i][c];
                         lower[i][c]=lower[best][c];
                         lower[best][c]=l;
-                    }
+                    } */
                 }
-                lower[i][i]=1.0;
+                //lower[i][i]=1.0;
                 for j in (i+1)..len{
                     let mult=self.r#as[j][i].clone()/self.r#as[i][i].clone();
                     lower[j][i]=mult.to_f64()?;

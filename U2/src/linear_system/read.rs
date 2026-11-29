@@ -29,20 +29,32 @@ pub fn extract_sbs(input: &str) -> Vec<f64> {
 }
 
 // where "sas" stands for system 'as
+// commented here in order to make it faster
 pub fn extract_sas(input: &str) -> Vec<Vec<f64>> {
-    let mut lines = input.split('\n');
-
-    let is_symmetric = lines.next().unwrap().trim().contains("symmetric");
+    let mut lines = input.lines();
+    //input.split('\n');
+    let banner = lines.next().unwrap().to_lowercase();
+    let is_symmetric = banner.contains("symmetric") && !banner.contains("skew");
+    //lines.next().unwrap().trim().contains("symmetric");
+    let mut lines = lines.filter(|l| !l.starts_with('%'));
     let n = parse_header(lines.next().unwrap());
+    // parse_header(lines.next().unwrap());
     let mut matrix = vec![vec![0.;n];n];
     // let mut matrix = SquareMatrix::new(n);
 
     for line in lines {
+        // checker in order to not stop reading on blank line
+        if line.trim().is_empty() {continue;}
+
         let mut tokens = line.trim().split_ascii_whitespace();
         let Some(row) = tokens.next().and_then(|s| s.parse::<usize>().ok()) else {
             break;
         };
         let col = tokens.next().unwrap().parse::<usize>().unwrap();
+
+        // avoiding underflow for cols and lines
+        if row == 0 || col == 0 || row > n || col > n { continue;}
+
         let val = match tokens.next() {
             Some(val_str) => val_str.parse::<f64>().unwrap(),
             None => 1.0,

@@ -25,7 +25,7 @@ const MAX_ITER: u32 = 100000000;
 
 fn apply_methods(a_ls: &str, b_ls: &str, op: usize) -> Option<Vec<f64>>{
     let carga_t=Instant::now(); //> tempo de carga
-    let mut linearA_b = LinearSystem::<BigRational>::from(a_ls, b_ls);
+    let mut linearA_b = LinearSystem::<f64>::from(a_ls, b_ls);
     let final_t=carga_t.elapsed();
     //let mut x_sol=vec![0.0f64; n];
 
