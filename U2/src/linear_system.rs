@@ -285,7 +285,10 @@ where T: Num + Clone + FromPrimitive + ToPrimitive {
                     // atualizamos as soluções do vetor x
                     // de acordo com o vetor de x anterior
                     x_new[i]=(1.0/self.r#as[i][i].to_f64().unwrap())*(self.bs[i].to_f64().unwrap()-soma);
-                  
+                    if !x_new[i].is_finite() {
+                        println("Divergiu (valor muito alto para a representação");
+                        return None;
+                    }
                 }
                
 
@@ -301,11 +304,12 @@ where T: Num + Clone + FromPrimitive + ToPrimitive {
                 max_iter=max_iter-1;
             }
 
-            let r_check=self.residual_check(x_new.clone());
+            let r_check=self.residual_check(x_prev.clone());
 
-                // usamos passagem por referencia para evitar overwrite
+            // mudança com o prévio para podermos já obter os
+            // valores da solução em x
             if r_check{
-                 return Some(x_new);    
+                 return Some(x_prev);    
             }
 
             //Some(x_new);
