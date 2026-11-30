@@ -300,7 +300,6 @@ where T: Num + Clone + FromPrimitive + ToPrimitive {
                 let d=LinearSystem::<f64>::dist_abs(x_new.clone(), x_prev.clone()); 
                 if d<eps || r_check{
                     return Some(x_new);    
-                    break;
                 }
 
             //Some(x_new);
@@ -355,7 +354,7 @@ where T: Num + Clone + FromPrimitive + ToPrimitive {
             let sfld=self.sassenfeld();
                 if !sfld {
                     panic!("Convergência não ocorre!");
-                    None
+                    //None
                 }
 
             println!("\n\nATENÇÃO: Não convergiu.");
