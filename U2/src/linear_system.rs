@@ -289,6 +289,13 @@ where T: Num + Clone + FromPrimitive + ToPrimitive {
                 }
                
 
+                 // usamos passagem por referencia para evitar overwrite
+                let d=LinearSystem::<f64>::dist_abs(x_new.clone(), x_prev.clone()); 
+                if d<eps{
+                    return Some(x_new);    
+                    break;
+                }
+
                 std::mem::swap(&mut x_prev, &mut x_new); // troca de vetores
 
                 max_iter=max_iter-1;
@@ -297,10 +304,9 @@ where T: Num + Clone + FromPrimitive + ToPrimitive {
             let r_check=self.residual_check(x_new.clone());
 
                 // usamos passagem por referencia para evitar overwrite
-                let d=LinearSystem::<f64>::dist_abs(x_new.clone(), x_prev.clone()); 
-                if d<eps || r_check{
-                    return Some(x_new);    
-                }
+            if r_check{
+                 return Some(x_new);    
+            }
 
             //Some(x_new);
             println!("\n\nATENÇÃO: Não convergiu.");
