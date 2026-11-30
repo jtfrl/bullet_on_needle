@@ -314,7 +314,6 @@ where T: Num + Clone + FromPrimitive + ToPrimitive {
             let mut x_new               = vec![0.0f64; len];
             // abaixo: não usamos um prévio, mas precisamos de sua cópia
             let mut disguised_as_prev   = vec![0.0f64; len]; 
-            let mut soma = 0.0; 
 
             if(0..len).any(|i| self.r#as[i][i].to_f64().unwrap().abs()<1e-12) {return None;}
 
@@ -324,9 +323,9 @@ where T: Num + Clone + FromPrimitive + ToPrimitive {
             while max_iter>0 {
                 let mut max_diff=0.0_f64;
                 for i in 0..len{
-                    // talvez essa variável de prévia
-                    // funcione melhor antes
+                    
                     disguised_as_prev=x_new.clone();
+                    let mut soma = 0.0;  // antes era fora
                     for j in 0..len{
                         if j!=i {soma=soma+self.r#as[i][j].to_f64().unwrap()*x_new[i];}
                         //else {soma=soma+self.r#as[i][j]*x_new[i];}
@@ -337,11 +336,7 @@ where T: Num + Clone + FromPrimitive + ToPrimitive {
                     // cada índice 'a' em [i+1][a] é uma posição na linha do vetor
                     // x_new[i+1][2], p. ex., que aproveita x_new[i+1][1] para já
                     // calcular com os valores novos encontrados
-                    let sfld=self.sassenfeld();
-                    if !sfld {
-                        panic!("Convergência não ocorre!");
-                        break;
-                    }
+                   
                     let new_value=(1.0/self.r#as[i][i].to_f64().unwrap())*(self.bs[i].to_f64().unwrap()-soma);
                     x_new[i]=new_value;
 
@@ -356,6 +351,12 @@ where T: Num + Clone + FromPrimitive + ToPrimitive {
                 }
                 max_iter=max_iter-1;
             }
+
+            let sfld=self.sassenfeld();
+                if !sfld {
+                    panic!("Convergência não ocorre!");
+                    None
+                }
 
             println!("\n\nATENÇÃO: Não convergiu.");
             None
