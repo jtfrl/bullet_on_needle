@@ -286,7 +286,7 @@ where T: Num + Clone + FromPrimitive + ToPrimitive {
                     // de acordo com o vetor de x anterior
                     x_new[i]=(1.0/self.r#as[i][i].to_f64().unwrap())*(self.bs[i].to_f64().unwrap()-soma);
                     if !x_new[i].is_finite() {
-                        println("Divergiu (valor muito alto para a representação");
+                        println!("Divergiu (valor muito alto para a representação");
                         return None;
                     }
                 }
